@@ -1,0 +1,262 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>The Cellular Energy Crisis</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--bg:#050b16;--pn:#0a1828ee;--ln:#1f3b5c;--tx:#e6f1ff;--mu:#8fa8c4;--ac:#38e8c6;--ok:#6dff9c;--er:#ff5470;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 "Trebuchet MS","Segoe UI",system-ui,sans-serif;overflow:hidden}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+.hide{display:none!important}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+.acc #c,.acc #lab,.acc #nav{display:none}
+#lab div{position:fixed;transform:translate(-50%,-120%);font-size:11px;color:#bff;background:#041018cc;border:1px solid #2a6a7a;border-radius:4px;padding:1px 6px;pointer-events:none;white-space:nowrap}
+#hud{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:5;padding:6px 10px;display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center;background:linear-gradient(#050b16f2,#050b1600)}
+#hud b.t{letter-spacing:.1em;font-size:13px;color:var(--ac)}
+.chip{padding:2px 8px;border:1px solid var(--ln);border-radius:20px;font-size:12px;color:var(--mu);white-space:nowrap}
+.chip.on{border-color:var(--ac);color:var(--ac)}.chip.dn{background:#0f3d33;border-color:var(--ok);color:var(--ok)}
+button{font:inherit;color:var(--tx);background:#10263d;border:1px solid var(--ln);border-radius:8px;padding:7px 11px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--ac)}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+button.big{background:var(--ac);color:#04231d;font-weight:700;padding:13px 22px;font-size:16px;border:0}
+#hud button{padding:3px 9px;font-size:12px}
+.scr{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;background:radial-gradient(circle at 50% 25%,#0c3045,#030812)}
+.card{max-width:580px;width:100%;background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:22px;margin:auto}
+h1{margin:0 0 4px;font-size:clamp(24px,5vw,38px);letter-spacing:.04em;color:var(--ac)}h2,h3{margin:8px 0}
+.alert{border-left:4px solid var(--er);padding:6px 12px;margin:12px 0;background:#2a0f1a;color:#ffd0d8;font-size:14px}
+input[type=text]{width:100%;padding:11px;margin:4px 0 10px;border-radius:8px;border:1px solid var(--ln);background:#071322;color:var(--tx);font:inherit}
+.mu{color:var(--mu);font-size:13px}
+#panel{position:fixed;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);z-index:6;max-height:56vh;overflow:auto;padding:10px}
+#pin{max-width:780px;margin:auto;background:var(--pn);backdrop-filter:blur(8px);border:1px solid var(--ac);border-radius:14px;padding:12px 14px;box-shadow:0 0 30px #38e8c633}
+.mh{display:flex;gap:8px;justify-content:space-between;align-items:center;font-size:12px;color:var(--ac);letter-spacing:.06em}
+.min #pin>:not(.mh){display:none}
+.op{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px}.op.bad{border-color:var(--er);background:#3a1220}
+.err{margin:8px 0;padding:8px 12px;border:1px solid var(--er);background:#3a1220;border-radius:8px;animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.okb{text-align:center}.okb h2{color:var(--ok);font-size:24px;letter-spacing:.05em}
+#adesc{position:fixed;top:90px;left:10px;right:10px;z-index:4;max-width:700px;margin:auto;text-align:center;color:var(--mu)}
+#nav{position:fixed;right:8px;top:50%;transform:translateY(-70%);z-index:5;display:grid;grid-template-columns:repeat(3,42px);gap:4px}#nav button{padding:8px 0;font-size:16px}
+#fin{background:#030812a8}.fi{opacity:0;animation:fi .9s var(--d,0s) forwards}@keyframes fi{from{transform:translateY(12px)}to{opacity:1;transform:none}}
+.chain{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:14px 0}.chain span{padding:5px 10px;border:1px solid var(--ac);border-radius:8px}
+.cf{position:fixed;top:-20px;width:8px;height:14px;z-index:30;animation:fall 3.5s linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+#cert{background:#fffdf5;color:#1a2a33;border:10px double #1f6f5c;max-width:860px;margin:auto;padding:26px 30px;text-align:center;font-family:Georgia,serif}
+#cert h1{color:#1f6f5c;font-size:34px}#cert h2{color:#1a2a33;font-size:22px;letter-spacing:.08em}
+#cn{font-size:36px;font-weight:700;border-bottom:2px solid #1f6f5c;display:inline-block;padding:2px 30px;margin:8px 0}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 16px;margin:14px 0;text-align:left;font-size:15px}
+.np{text-align:center;margin:14px 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@media print{@page{size:landscape;margin:8mm}html,body{overflow:visible;height:auto;background:#fff}body>*:not(#certw){display:none!important}#certw{position:static;display:block;background:#fff;padding:0}.np{display:none}}
+@media(prefers-reduced-motion:reduce){.fi,.cf,.err{animation:none;opacity:1}}
+#certw{padding:6px;align-items:stretch}#certw .wrap{width:100%;max-width:980px;margin:auto;height:100%;display:flex;flex-direction:column;gap:6px}
+#cert{flex:1;min-height:0;margin:0;padding:1vh 2vw;display:flex;flex-direction:column;justify-content:space-between;font-size:clamp(9px,1.8vh,15px);line-height:1.25;border-width:7px}
+#cert h1{font-size:3.6vh;margin:0}#cert h2{font-size:2.3vh;margin:0}#cn{font-size:4.6vh;padding:0 4vw;margin:.3vh 0}
+.bd{display:grid;grid-template-columns:1.5fr 1fr;gap:2vw;text-align:left}.sm{display:grid;grid-template-columns:1fr 1fr;gap:.4vh 1vw;border:1px solid #1f6f5c66;padding:1vh 1vw;border-radius:6px;align-content:center}.sm .sh{grid-column:1/-1;color:#1f6f5c}
+.sc{background:#1f6f5c;color:#fff;border-radius:8px;text-align:center;padding:1vh;display:flex;flex-direction:column;justify-content:center}#cs{font-size:7vh;font-weight:800;line-height:1}.cnb{background:#fffdf5;color:#1a2a33;border-radius:6px;margin-top:.6vh;padding:.4vh}.cnb b{font-size:2.2vh;letter-spacing:.06em}
+.ft{display:flex;justify-content:space-between;align-items:end;gap:10px;text-align:left}.ft .sg{text-align:right}
+.sub{display:block;background:var(--pn);border:1px solid var(--ac);border-radius:10px;padding:6px 12px;font-size:clamp(9px,1.7vh,14px);text-align:center;margin:0!important}.sub button{margin:4px 4px 0;padding:5px 12px}
+@media print{.sub{display:none!important}#certw .wrap{height:auto}#cert{height:175mm}}
+</style></head><body>
+<canvas id="c"></canvas><div id="lab"></div>
+<div id="hud" class="hide"><b class="t">THE CELLULAR ENERGY CRISIS</b><span class="mu">MISSION PROGRESS</span><span id="chips" style="display:flex;gap:4px;flex-wrap:wrap"></span>
+<span class="chip">CELL ENERGY: <b id="en">0</b>%</span><span class="chip">MISSIONS COMPLETED: <b id="mc">0</b>/5</span><span class="chip">QUESTIONS COMPLETED: <b id="qc">0</b>/20</span><span class="chip">⏱ <b id="tmr">00:00</b></span>
+<button id="bs">🔊 SOUND ON</button><button id="bq">Graphics: High</button><button id="bm">Accessible Navigation Mode</button><button class="bt">Teacher</button></div>
+<div id="adesc" class="hide"></div>
+<div id="nav" class="hide"><span></span><button data-k="up" aria-label="Look up">▲</button><span></span><button data-k="left" aria-label="Turn left">◀</button><button data-k="rs" aria-label="Reset view">⟲</button><button data-k="right" aria-label="Turn right">▶</button><button data-k="in" aria-label="Zoom in">＋</button><button data-k="down" aria-label="Look down">▼</button><button data-k="out" aria-label="Zoom out">－</button></div>
+<div id="panel" class="hide"><div id="pin"></div></div>
+
+<div id="start" class="scr"><div class="card">
+<h1>THE CELLULAR ENERGY CRISIS</h1><div class="mu">Escape the Cell Before Its Energy Runs Out · Grade 9 Honors Biology · Dr. Ayim</div>
+<div class="alert"><b>EMERGENCY ALERT</b><br>The cell is losing its ability to produce and manage energy. Cellular respiration and photosynthesis systems have been disrupted. Travel through the cell, restore the energy pathways, and escape before the cell runs out of usable energy.</div>
+<label>Full Name<input type="text" id="nm" autocomplete="name" maxlength="60"></label>
+<label>School Email or Student ID<input type="text" id="sid" autocomplete="off" maxlength="80"></label>
+<div style="margin:4px 0 12px"><label><input type="radio" name="md" value="3d" checked> 3D Exploration Mode</label> &nbsp; <label><input type="radio" name="md" value="acc"> Accessible Navigation Mode</label></div>
+<div id="er" style="color:var(--er);min-height:20px" role="alert"></div>
+<button class="big" id="go" style="width:100%">BEGIN MISSION</button>
+<p class="mu">Controls: drag or arrow keys/WASD to look, + / − to zoom, or use the on-screen buttons. Your name is locked once you begin. <b id="atn">One-attempt limit: device/browser based only (no database connected).</b> <a href="#" class="bt" style="color:var(--ac)">Teacher mode</a></p></div></div>
+
+<div id="dn" class="scr hide"><div class="card" style="text-align:center"><h1 style="color:var(--er)">MISSION ALREADY COMPLETED</h1><p><b>Our records show that this Cellular Energy Crisis mission has already been completed using this student identification.</b></p><p class="mu">Please contact Dr. Ayim if you believe this is an error.</p></div></div>
+
+<div id="tch" class="scr hide"><div class="card"><h2>Teacher Mode — backend authentication required</h2>
+<p>Do not deploy teacher features until a server verifies the teacher's identity (Google Apps Script with a domain check, Firebase Auth, or Supabase Auth). No password is stored in this file.</p>
+<p class="mu">Backend contract (set <code>CFG.endpoint</code> in the code): <code>GET ?action=get&amp;id=</code> returns a student's record · <code>POST</code> saves the record (name, ID, start/end, duration, 20/20, first-attempt accuracy, incorrect attempts, hints, status, certificate number) · teacher-only actions: <code>list</code>, <code>reset</code>, <code>allowSecond</code>, <code>verify&amp;cert=</code>. Records are never shown to students.</p>
+<button class="big" id="tx">CLOSE</button></div></div>
+
+<div id="fin" class="scr hide"><div style="text-align:center;max-width:760px">
+<h1 class="fi">CELLULAR ENERGY SYSTEM: <span id="p100">0</span>%</h1>
+<div class="chain"><span class="fi" style="--d:1.4s">☀ Sunlight</span>→<span class="fi" style="--d:2.2s">Photosynthesis</span>→<span class="fi" style="--d:3s">Organic molecules + O₂</span>→<span class="fi" style="--d:3.8s">Cellular respiration</span>→<span class="fi" style="--d:4.6s">ATP</span></div>
+<p class="fi mu" style="--d:5s">Linked pathways, not reverse reactions: photosynthesis stores energy in organic molecules; cellular respiration releases it to make ATP.</p>
+<h2 class="fi" style="--d:6s;color:var(--ok);font-size:28px">MISSION ACCOMPLISHED</h2><h3 class="fi" style="--d:6s">YOU ESCAPED THE CELLULAR ENERGY CRISIS!</h3>
+<div id="rsl" class="fi card" style="--d:6.3s;text-align:left;max-width:520px;margin:10px auto"></div><h2 class="fi" style="--d:6.8s;color:var(--ok)">CERTIFICATE UNLOCKED</h2><button class="big fi" id="vc" style="--d:6.8s" disabled>VIEW MY CERTIFICATE</button></div></div>
+
+<div id="certw" class="scr hide"><div style="width:100%;margin:auto"><div id="cert">
+<svg viewBox="0 0 340 70" width="260" aria-hidden="true"><ellipse cx="60" cy="35" rx="52" ry="26" fill="#f7b38a" stroke="#c4622d" stroke-width="3"/><path d="M25 35q8-20 14 0t14 0 14 0 14 0 14 0" fill="none" stroke="#c4622d" stroke-width="3"/><path d="M270 12l16 4M265 20l-9-16" stroke="#e8b400" stroke-width="3"/><ellipse cx="280" cy="40" rx="52" ry="24" fill="#8fd694" stroke="#1f6f5c" stroke-width="3"/><g fill="#2c9a55"><rect x="250" y="30" width="20" height="5" rx="2"/><rect x="250" y="37" width="20" height="5" rx="2"/><rect x="250" y="44" width="20" height="5" rx="2"/><rect x="285" y="34" width="20" height="5" rx="2"/><rect x="285" y="41" width="20" height="5" rx="2"/></g></svg>
+<h1>CERTIFICATE OF COMPLETION</h1><h2>THE CELLULAR ENERGY CRISIS</h2><div>Cellular Respiration &amp; Photosynthesis Escape Room</div><p>This certifies that</p><div id="cn"></div><p>successfully completed the<br><b>Cellular Respiration &amp; Photosynthesis 3D Escape Room</b></p>
+<div class="st"><div>Questions Completed: <b>20/20</b></div><div>First-Attempt Accuracy: <b id="ca"></b></div><div>Completion Date: <b id="cd"></b></div><div>Completion Time: <b id="ct"></b></div><div>Certificate Number: <b id="cnum"></b></div></div>
+<p style="margin-top:22px"><b>Dr. Ayim</b><br>Honors Biology<br>The Stony Brook School</p></div>
+<div class="np"><button class="big" id="pr">PRINT CERTIFICATE</button><button id="pr2">SAVE CERTIFICATE AS PDF</button></div>
+<p class="mu np">To save as PDF, choose “Save as PDF” as the destination in the print dialog.</p></div></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const Q=[
+["Which statement best describes the role of ATP in cells?",["ATP stores genetic information.","ATP powers cellular work and is continually regenerated.","ATP transports oxygen.","ATP is produced only during photosynthesis."],"Think of ATP as an energy currency that is spent and recharged again and again."],
+["In a redox reaction, oxidation refers to:",["Gaining hydrogen only","Gaining electrons","Producing ATP","Losing electrons"],"Remember the memory aid OIL RIG."],
+["What are the net products of glycolysis from one glucose molecule?",["2 pyruvate, 2 ATP, and 2 NADH","1 pyruvate, 6 ATP, and 2 NADH","2 acetyl CoA and 4 ATP","6 CO₂ and 2 ATP"],"A 6-carbon sugar splits into two 3-carbon molecules. Count the net ATP and electron carriers too."],
+["Where does glycolysis occur?",["Mitochondrial matrix","Inner mitochondrial membrane","Cytosol","Chloroplast stroma"],"Think about where glycolysis happens before pyruvate enters the mitochondrion."],
+["What happens to pyruvate before it enters the citric acid cycle?",["It is converted into glucose.","It is converted to acetyl CoA, producing NADH and releasing CO₂.","It accepts oxygen to form water.","It is converted directly into ATP."],"Pyruvate is modified first: one carbon leaves and an electron carrier is loaded."],
+["What is the final electron acceptor in aerobic cellular respiration?",["NADH","Carbon dioxide","Glucose","Oxygen"],"Which substance sits at the very end of the chain, accepting the spent electrons?"],
+["During oxidative phosphorylation, energy from electrons is used primarily to:",["Pump H⁺ across the inner mitochondrial membrane.","Split glucose into pyruvate.","Fix carbon dioxide.","Produce acetyl CoA."],"Follow the movement of H⁺ across the membrane."],
+["What directly drives ATP production during chemiosmosis?",["Carbon dioxide entering the mitochondrion","Glucose moving into the matrix","H⁺ flowing down its concentration gradient","Oxygen leaving the cell"],"Picture water behind a dam turning a turbine."],
+["Which stage produces most of the ATP during aerobic cellular respiration?",["Glycolysis","Oxidative phosphorylation","Pyruvate oxidation","Fermentation"],"Which stage uses the electron transport chain and chemiosmosis?"],
+["What is an important function of fermentation?",["Produce large amounts of ATP","Produce oxygen","Complete the citric acid cycle","Regenerate NAD⁺ so glycolysis can continue"],"Glycolysis needs a particular electron carrier in its oxidized form."],
+["Where do the light-dependent reactions of photosynthesis occur?",["Thylakoid membranes","Stroma","Cytoplasm","Mitochondrial matrix"],"Remember where the light reactions occur inside a chloroplast."],
+["What are the major products of the light-dependent reactions?",["CO₂ and glucose","G3P and CO₂","ATP, NADPH, and O₂","Pyruvate and NADH"],"Light energy is captured in chemical energy carriers, and a gas is released."],
+["The oxygen released during photosynthesis comes from:",["Carbon dioxide","Water","Glucose","ATP"],"Which reactant is split by the light-driven reactions?"],
+["Why does chlorophyll appear green?",["It absorbs only green wavelengths.","Green light produces ATP directly.","Green light splits water.","Chlorophyll reflects much of the green light."],"The color you see is light that is not used."],
+["What happens in Photosystem II?",["Water is split to replace lost electrons.","Carbon dioxide is fixed.","Glucose is broken down into pyruvate.","NADPH is converted into NADH."],"Photosystem II must replace the electrons it passes into the chain."],
+["During photophosphorylation, ATP production is driven when:",["CO₂ enters the leaf.","Water leaves the chloroplast.","H⁺ flows from the thylakoid space toward the stroma.","G3P enters the mitochondrion."],"Follow H⁺ down its gradient through ATP synthase."],
+["Where does the Calvin cycle occur?",["Cytosol","Chloroplast stroma","Thylakoid space","Mitochondrial matrix"],"Which compartment surrounds the thylakoids?"],
+["The Calvin cycle uses ATP and NADPH primarily to:",["Split water.","Release oxygen.","Produce NADH.","Reduce CO₂ and produce G3P."],"ATP and NADPH supply energy and electrons for building sugars."],
+["What happens during carbon fixation in the Calvin cycle?",["Carbon dioxide is incorporated into an organic molecule.","Water is split and oxygen is released.","Glucose is broken down into pyruvate.","H⁺ moves across the mitochondrial membrane."],"Fixation turns inorganic carbon into an organic form."],
+["Which statement best describes the relationship between photosynthesis and cellular respiration?",["Both processes occur only in plants.","Both processes directly produce glucose.","Photosynthesis stores energy in organic molecules, while cellular respiration releases energy from organic molecules to produce ATP.","Cellular respiration produces light energy for photosynthesis."],"Compare which process stores energy and which releases it as ATP."]];
+// NOTE: client-side key is a convenience only. For real security, validate answers on the server (Apps Script/Firebase/Supabase).
+const K=atob("QkRBQ0JEQUNCREFDQkRBQ0JEQUM=");
+const MS=[
+{t:"POWER UP THE CELL",loc:"3D Cytoplasm",dev:"Glycolysis Control Panel",ok:"GLYCOLYSIS RESTORED",cap:"Glucose splits into two pyruvate molecules (net 2 ATP, 2 NADH). The mitochondrion is unlocked.",d:"You are in the cytoplasm. Glucose is entering the cell, but glycolysis has stopped."},
+{t:"ESCAPE THE MITOCHONDRION",loc:"3D Mitochondrion",dev:"Electron Transport Console",ok:"MITOCHONDRIAL SYSTEM RESTORED",cap:"Electrons move through the electron transport chain, H⁺ builds up across the inner membrane, then flows back through ATP synthase to make ATP.",d:"You are inside a mitochondrion: matrix, cristae, inner membrane, electron carriers and H⁺."},
+{t:"RESTORE CELLULAR ENERGY",loc:"Mitochondrion → Chloroplast",dev:"Energy Grid Relay",ok:"ENERGY LEVELS RESTORED",extra:"NEW EMERGENCY: CHLOROPLAST SYSTEM FAILURE",cap:"The ATP supply is stabilizing, but the chloroplast has gone offline.",d:"The cell's ATP supply is critically low. Stabilize it, then travel toward the chloroplast."},
+{t:"RESCUE THE CHLOROPLAST",loc:"3D Chloroplast",dev:"Thylakoid Repair Terminal",ok:"LIGHT REACTIONS RESTORED",cap:"Light drives electron flow, water is split, O₂ is released, and ATP and NADPH are made.",d:"You are in a chloroplast: thylakoids, grana, stroma, light, water and oxygen."},
+{t:"COMPLETE THE ENERGY CYCLE",loc:"Chloroplast Stroma",dev:"Final Door Lock",ok:"CALVIN CYCLE RESTORED",cap:"",d:"You are in the stroma. Reconnect photosynthesis and cellular respiration to open the final door."}];
+const Z=[[0,0,0,32],[60,0,0,19],[60,0,0,30],[120,0,0,26],[124,-5,0,11]];
+const CFG={endpoint:"",label:"device/browser based only"};
+let LS=null;try{localStorage.setItem("t","1");LS=localStorage}catch(e){}
+const Backend={ // swap in Apps Script / Firebase / Supabase here
+ async load(id){try{if(CFG.endpoint){const r=await fetch(CFG.endpoint+"?action=get&id="+encodeURIComponent(id));return await r.json()}}catch(e){}try{return JSON.parse(LS.getItem("cec:"+id))}catch(e){return null}},
+ async save(r){try{LS&&LS.setItem("cec:"+r.id,JSON.stringify(r))}catch(e){}try{if(CFG.endpoint)await fetch(CFG.endpoint,{method:"POST",body:JSON.stringify(r)})}catch(e){}}};
+let S=null,accMode=false,snd=true,AC,low=false;
+function beep(f,d=.15,t="sine",f2){if(!snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;o.type=t;o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(.05,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(n+d)}catch(e){}}
+const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+" min "+String(s%60).padStart(2,"0")+" s"};
+/* ---------- 3D ---------- */
+let R,scene,cam,P=[],labs=[],nodes=[],thy=[],hero,pyr=[],fx={g:0,e:0,a:0,l:0,c:0},T=0,last=0,splitT=-1,yaw=0,pit=.15,zm=1,dist=32,td=32;
+const V=(x,y,z)=>new THREE.Vector3(x,y,z),focus=V(0,0,0),tf=V(0,0,0),SP=new THREE.SphereGeometry(1,12,10),mc={};
+const pm=c=>mc[c]||(mc[c]=new THREE.MeshBasicMaterial({color:c}));
+const mt=(c,o=1,e=.4,d)=>new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:e,transparent:o<1,opacity:o,roughness:.5,side:d?2:0});
+const mesh=(g,m,p,s)=>{const x=new THREE.Mesh(g,m);x.position.set(...p);if(s)x.scale.set(...s);scene.add(x);return x};
+function addP(c,sz,o){const m=new THREE.Mesh(SP,pm(c));m.scale.set(sz,sz,sz);scene.add(m);o.m=m;o.low=P.length%2;P.push(o)}
+const flow=(a,b,c,n,g,sp=.2,sz=.4)=>{for(let i=0;i<n;i++)addP(c,sz,{k:1,a,b,o:i/n,sp,g})};
+const bob=(x,y,z,sx,sy,sz_,c,n,sz=.3,g)=>{for(let i=0;i<n;i++)addP(c,sz,{k:2,p:V(x+(Math.random()-.5)*sx,y+(Math.random()-.5)*sy,z+(Math.random()-.5)*sz_),ph:Math.random()*6.3,g})};
+const ring=(cx,rx,ry,c,n,g)=>{for(let i=0;i<n;i++)addP(c,.45,{k:3,cx,rx,ry,o:i/n,z:(Math.random()-.5)*6,g})};
+const lab=(t,x,y,z)=>{const e=document.createElement("div");e.textContent=t;$("#lab").appendChild(e);labs.push({e,p:V(x,y,z)})};
+function init3D(){
+ R=new THREE.WebGLRenderer({canvas:$("#c"),antialias:true});scene=new THREE.Scene();scene.background=new THREE.Color(0x050b16);scene.fog=new THREE.FogExp2(0x050b16,.005);
+ cam=new THREE.PerspectiveCamera(60,1,.1,600);scene.add(new THREE.AmbientLight(0x8fb4ff,.8));
+ [[0,10,10,0x88aaff],[60,0,12,0xffb070],[120,14,8,0xfff2a0]].forEach(([x,y,z,c])=>{const l=new THREE.PointLight(c,1.4,80);l.position.set(x,y,z);scene.add(l)});
+ // animal cell
+ mesh(SP,mt(0x3a6ea5,.1,.1,1),[0,0,0],[34,26,26]);mesh(SP,mt(0x7a5cff,.6,.5),[-14,6,-9],[5,5,5]);
+ hero=mesh(new THREE.IcosahedronGeometry(1.5),mt(0xff9a3c,1,.6),[0,0,6]);
+ for(let i=0;i<2;i++){const p=mesh(SP,mt(0x3cf2d0,1,.6),[0,0,6],[.01,.01,.01]);pyr.push(p)}
+ bob(0,0,0,44,30,30,0x7fb7ff,40,.22);
+ flow(V(-28,10,10),V(0,0,6),0xff9a3c,6,()=>!fx.g,.15,.7);
+ flow(V(4,-2,4),V(46,2,3),0xb388ff,4,()=>fx.g,.12,.4);flow(V(8,0,6),V(48,0,0),0x3cf2d0,6,()=>fx.g,.1,.5);
+ // mitochondrion
+ mesh(SP,mt(0xff8a5c,.13,.2,1),[60,0,0],[22,11,11]);mesh(SP,new THREE.MeshBasicMaterial({color:0xffb36b,wireframe:true,transparent:true,opacity:.3}),[60,0,0],[19,8,8]);
+ for(let i=-3;i<=3;i++)mesh(SP,mt(0xff7043,.55,.3),[60+i*5,i%2?-3.5:3.5,0],[.6,4.5,6]);
+ const cy=new THREE.CylinderGeometry(.5,.5,1.6,8),ym=mt(0xffd23f,1,.8);
+ [-12,-6,0,6,12].forEach(i=>[1,-1].forEach(s=>{const y=8*Math.sqrt(1-(i/19)**2)*s;mesh(cy,ym,[60+i,y,0]);
+  flow(V(61+i,y*.6,0),V(61+i,y*1.1,0),0xff5470,2,()=>fx.e,.35,.32);flow(V(60+i,y*1.1,0),V(60+i,y*.6,0),0xff5470,2,()=>fx.a,.35,.32);flow(V(60+i,y*.6,0),V(60+i,y*.1,0),0xffd23f,1,()=>fx.a,.3,.45)}));
+ ring(60,18.5,7.7,0x66b3ff,14,()=>fx.e);bob(60,0,0,26,10,8,0xff5470,10,.3,()=>!fx.e);
+ flow(V(85,3,4),V(70,2,0),0xffffff,3,()=>fx.e,.12,.4);flow(V(52,3,0),V(82,10,6),0xb0bec5,3,()=>fx.g,.1,.45);
+ // chloroplast
+ mesh(SP,mt(0x3fbf5a,.13,.2,1),[120,0,0],[24,12,12]);
+ const G=[[-12,-4,3],[-5,4,-3],[3,-3,4],[11,3,-2],[0,-1,-7],[-9,5,6]],cg=new THREE.CylinderGeometry(2.6,2.6,.45,20);
+ G.forEach(([x,y,z])=>{for(let j=0;j<5;j++){const m=mt(0x2fd16a,.9,.4);thy.push(m);mesh(cg,m,[120+x,y+(j-2)*.8,z])}});
+ [[-5,0,0],[3,-4,1]].forEach(([x,y,z])=>mesh(new THREE.BoxGeometry(14,.2,.6),mt(0x1f8f4a,.6,.2),[120+x,y,z]));
+ const cone=new THREE.MeshBasicMaterial({color:0xfff176,transparent:true,opacity:.12,blending:THREE.AdditiveBlending,depthWrite:false});
+ [[115,12,0],[131,12,-2]].forEach(p=>mesh(new THREE.ConeGeometry(4,22,16),cone,p));
+ flow(V(115,21,0),V(115,5,-3),0xfff176,5,null,.3,.35);flow(V(131,21,-2),V(131,4,-2),0xfff176,5,null,.3,.35);
+ flow(V(106,-9,2),V(115,3,-3),0x4fc3f7,5,null,.15,.45);
+ flow(V(115,4,-3),V(123,-3,4),0x66b3ff,5,()=>fx.l,.3,.3);flow(V(115,5,-3),V(128,17,0),0xffffff,4,()=>fx.l,.18,.4);
+ bob(115,4,-3,5,3,5,0xff5470,6,.3,()=>fx.l);flow(V(123,-3,4),V(127,-8,4),0xff5470,4,()=>fx.l,.3,.3);
+ flow(V(125,-5,4),V(130,-6,-3),0xffd23f,4,()=>fx.l,.25,.45);flow(V(116,2,-3),V(128,-6,-3),0xb388ff,4,()=>fx.l,.25,.4);
+ flow(V(142,-8,5),V(130,-6,-2),0xb0bec5,5,null,.2,.45);flow(V(130,-6,-2),V(140,6,4),0xff6ec7,4,()=>fx.c,.2,.5);
+ [["Cytoplasm",-18,-10,8],["Nucleus",-14,12,-9],["Glucose",0,3,6],["Glycolysis (cytosol)",6,-6,6],["Pyruvate",26,2,4],["Mitochondrion",60,13,0],["Matrix",60,0,3],["Inner membrane",74,5,0],["Cristae",50,-6,0],["Intermembrane space",60,9,0],["ATP synthase",60,-8.6,0],["H⁺",66,6.5,0],["Electrons",42,-3,0],["Chloroplast",120,14,0],["Granum (thylakoids)",115,7,-3],["Stroma",128,-8,3],["Light",131,16,-2],["H₂O",106,-6,2],["O₂",128,15,0],["CO₂",140,-6,5],["NADPH",122,-1,-3],["ATP",128,-7,3],["G3P",138,5,4]].forEach(a=>lab(...a));
+ Z.forEach((z,i)=>{const n=mesh(SP,new THREE.MeshBasicMaterial({color:0x38e8c6,transparent:true,opacity:.8}),[[10,6,8],[60,0,4],[66,1,5],[122,1,5],[126,-4,2]][i],[1.2,1.2,1.2]);nodes.push(n)});
+ $("#hud").classList.remove("hide");rs();addEventListener("resize",rs);requestAnimationFrame(loop);
+}
+function rs(){if(!R)return;R.setPixelRatio(low?.7:Math.min(devicePixelRatio,1.5));R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!R||!S||accMode)return;T+=dt;
+ focus.lerp(tf,.04);dist+=(td*zm-dist)*.05;if(!drag)yaw+=.0008;
+ cam.position.set(focus.x+dist*Math.cos(pit)*Math.sin(yaw),focus.y+dist*Math.sin(pit),focus.z+dist*Math.cos(pit)*Math.cos(yaw));cam.lookAt(focus);
+ P.forEach(p=>{const v=(!p.g||p.g())&&!(low&&p.low);p.m.visible=v;if(!v)return;
+  if(p.k==1)p.m.position.lerpVectors(p.a,p.b,(p.o+T*p.sp)%1);
+  else if(p.k==2)p.m.position.set(p.p.x+Math.sin(T+p.ph)*.8,p.p.y+Math.cos(T*.8+p.ph),p.p.z+Math.sin(T*.6+p.ph*2)*.8);
+  else{const u=(p.o+T*.12)*6.283;p.m.position.set(p.cx+p.rx*Math.cos(u),p.ry*Math.sin(u),p.z)}});
+ if(splitT>=0){splitT+=dt}const sp=Math.min(1,splitT/1.4);hero.visible=splitT<0;hero.rotation.y=T;
+ pyr.forEach((p,i)=>{p.visible=splitT>=0;const s=Math.max(.01,sp);p.scale.set(s,s,s);p.position.set(0,(i?-1:1)*2.4*sp,6)});
+ thy.forEach(m=>m.emissiveIntensity=.3+(fx.l?.7+.4*Math.sin(T*3):0));
+ const m=S.qi>>2;nodes.forEach((n,i)=>{n.visible=i==m&&S.qi<20;const s=1.2+.25*Math.sin(T*4);n.scale.set(s,s,s)});
+ R.render(scene,cam);
+ labs.forEach(l=>{const p=l.p.clone().project(cam),ok=Math.abs(l.p.x-focus.x)<30&&p.z<1&&Math.abs(p.x)<1&&Math.abs(p.y)<1;l.e.style.display=ok?"block":"none";if(ok){l.e.style.left=(p.x*.5+.5)*innerWidth+"px";l.e.style.top=(-p.y*.5+.5)*innerHeight+"px"}});
+}
+/* controls */
+let drag=null,moved=0;const cv=$("#c");
+cv.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];moved=0;try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);yaw-=dx*.006;pit=Math.max(-1.2,Math.min(1.2,pit+dy*.005));drag=[e.clientX,e.clientY]});
+cv.addEventListener("pointerup",e=>{drag=null;if(moved<6&&R){const rc=new THREE.Raycaster(),m=S.qi>>2;rc.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1),cam);if(rc.intersectObject(nodes[m]).length)$("#panel").classList.toggle("min")}});
+cv.addEventListener("wheel",e=>{zm=Math.max(.45,Math.min(1.7,zm+e.deltaY*.001))},{passive:true});
+function act(k){({left:()=>yaw-=.2,right:()=>yaw+=.2,up:()=>pit=Math.min(1.2,pit+.15),down:()=>pit=Math.max(-1.2,pit-.15),in:()=>zm=Math.max(.45,zm-.12),out:()=>zm=Math.min(1.7,zm+.12),rs:()=>{yaw=0;pit=.15;zm=1}})[k]()}
+$("#nav").addEventListener("click",e=>{const k=e.target.dataset.k;if(k)act(k)});
+addEventListener("keydown",e=>{if(!S||/INPUT/.test(document.activeElement.tagName))return;const m={ArrowLeft:"left",a:"left",ArrowRight:"right",d:"right",ArrowUp:"up",w:"up",ArrowDown:"down",s:"down","+":"in","=":"in","-":"out"}[e.key];if(m){act(m);e.preventDefault()}});
+/* ---------- game ---------- */
+function setZone(m){const z=Z[m];tf.set(z[0],z[1],z[2]);td=z[3];$("#adesc").textContent=MS[m].d;chips()}
+function sync(){const q=S.qi;fx.g=q>=4?1:0;fx.e=fx.a=q>=8?1:0;fx.l=q>=16?1:0;fx.c=q>=20?1:0;if(q>=4)splitT=2;$("#en").textContent=(q>>2)*20;$("#mc").textContent=q>>2;$("#qc").textContent=q;S.missionsDone=q>>2;S.questionsDone=q}
+function chips(){const m=S.qi>>2,d=S.qi>>2;$("#chips").innerHTML=[1,2,3,4,5].map(i=>`<span class="chip ${i<=d?"dn":i==m+1?"on":""}">${i<=d?"●":"○"} Mission ${i}</span>`).join("")+`<span class="chip ${S.status=="completed"?"dn":""}">🏆 Escape</span>`}
+function renderQ(){const q=S.qi,m=q>>2,M=MS[m],[t,o]=Q[q];$("#panel").classList.remove("min");
+ $("#pin").innerHTML=`<div class="mh"><span>MISSION ${m+1}: ${M.t}</span><span>${M.dev}</span><button id="pc" aria-label="Collapse panel">▼</button></div><div class="mu">Question ${q+1} of 20 · ${M.loc}</div><h3>${t}</h3><div>${o.map((x,i)=>`<button class="op" data-i="${i}"><b>${"ABCD"[i]}.</b> ${x}</button>`).join("")}</div><div id="fb" aria-live="polite"></div><button id="hb">💡 HINT</button> <span id="ht" class="mu"></span>`}
+$("#pin").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!S||S.busy)return;
+ if(b.id=="pc")return $("#panel").classList.toggle("min");
+ if(b.id=="hb"){S.hints++;S.pq[S.qi].hint=true;$("#ht").textContent=Q[S.qi][2];Backend.save(S);return}
+ if(b.id=="nx"){const m=S.qi>>2;setZone(m);renderQ();return}
+ if(b.classList.contains("op"))pick(+b.dataset.i,b)});
+function pick(i,b){const q=S.qi;if(S.status=="completed"||q>=20)return;
+ if(K[q]!=="ABCD"[i]){S.wrong++;S.w[q]=(S.w[q]||0)+1;S.pq[q].wrong++;S.pq[q].graded=Math.min(2,S.pq[q].wrong);b.classList.add("bad");b.disabled=true;beep(140,.3,"sawtooth",70);$("#fb").innerHTML=`<div class="err"><b>SYSTEM ERROR</b><br>That response did not restore the pathway. Recheck the biology and try again.</div>`;Backend.save(S);return}
+ const pq=S.pq[q];pq.done=true;pq.first=!pq.wrong;if(pq.first)S.fa++;S.qi++;beep(660,.18,"triangle",990);sync();Backend.save(S);
+ if(S.qi%4)return renderQ();
+ const n=S.qi/4,M=MS[n-1];beep(440,.5,"square",880);chips();
+ if(n==1)splitT=0;if(n==2){fx.e=1;setTimeout(()=>{fx.a=1;beep(880,.3,"sine",1320)},3500)}if(n==3){tf.set(90,0,0);td=70}if(n==4)fx.l=1;
+ if(n==5){fx.c=1;return finish()}
+ $("#panel").classList.remove("min");
+ $("#pin").innerHTML=`<div class="okb"><h2>${M.ok}</h2><p>${M.cap}</p>${M.extra?`<p style="color:var(--er);font-weight:700">${M.extra}</p>`:""}<button class="big" id="nx">NEXT MISSION ▶</button></div>`}
+function finish(){if(S.qi!==20)return;S.end=S.end||Date.now();S.status="completed";Object.assign(S,fin2());S.endISO=new Date(S.end).toISOString();
+ if(!S.cert){const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";S.cert="SBS-CE-"+new Date().getFullYear()+"-"+Array.from({length:6},()=>a[Math.floor(Math.random()*a.length)]).join("")}
+ Backend.save(S);clearInterval(tick);tf.set(90,0,0);td=95;$("#panel").classList.add("hide");$("#adesc").classList.add("hide");chips();beep(523,.6,"triangle",1046);
+ showResults();$("#fin").classList.remove("hide");let n=0;const iv=setInterval(()=>{n=Math.min(100,n+4);$("#p100").textContent=n;if(n>=100)clearInterval(iv)},50);
+ setTimeout(()=>{$("#vc").disabled=false},7200);
+ const cols=["#38e8c6","#ffd23f","#ff7043","#6dff9c","#b388ff"];for(let i=0;i<45;i++){const c=document.createElement("i");c.className="cf";c.style.left=Math.random()*100+"vw";c.style.background=cols[i%5];c.style.animationDelay=6+Math.random()*1.5+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),12000)}}
+$("#vc").onclick=()=>{if(!S||S.status!=="completed"||S.qi!==20)return;$("#cn").textContent=S.name;$("#ca").textContent=Math.round(S.fa/20*100)+"% ("+S.fa+"/20)";
+ $("#cd").textContent=new Date(S.end).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});$("#ct").textContent=fmt(S.end-S.start);$("#cnum").textContent=S.cert;$("#fin").classList.add("hide");$("#certw").classList.remove("hide")};
+$("#pr").onclick=$("#pr2").onclick=()=>{try{window.print()}catch(e){}};
+let tick;function startTimer(){const f=()=>{const s=Math.floor(((S.end||Date.now())-S.start)/1000);$("#tmr").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};f();tick=setInterval(f,1000)}
+function setAcc(a){accMode=a;document.body.classList.toggle("acc",a);$("#adesc").classList.toggle("hide",!a);$("#nav").classList.toggle("hide",a);$("#bm").textContent=a?"3D Exploration Mode":"Accessible Navigation Mode"}
+$("#go").onclick=async()=>{const name=$("#nm").value.trim().replace(/\s+/g," "),id=$("#sid").value.trim().toLowerCase(),e=$("#er");
+ if(name.length<2){e.textContent="Enter your full name to begin.";return}if(id.length<3){e.textContent="Enter your school email or student ID to begin.";return}
+ $("#go").disabled=true;const r=await Backend.load(id);
+ if(r&&r.status==="completed"){$("#start").classList.add("hide");$("#dn").classList.remove("hide");return}
+ S=r&&r.status==="in-progress"?r:{name,id,start:Date.now(),startISO:new Date().toISOString(),qi:0,fa:0,wrong:0,hints:0,w:{},status:"in-progress"};
+ const wantAcc=document.querySelector("input[name=md]:checked").value==="acc";
+ try{init3D()}catch(err){R=null;$("#hud").classList.remove("hide");}
+ ensurePQ();await Backend.save(S);$("#start").classList.add("hide");$("#hud").classList.remove("hide");$("#panel").classList.remove("hide");
+ setAcc(wantAcc||!R);sync();const m=Math.min(S.qi>>2,4);setZone(m);if(R){focus.copy(tf);dist=td}startTimer();
+ if(S.qi>=20)finish();else renderQ()};
+$("#bs").onclick=()=>{snd=!snd;$("#bs").textContent=snd?"🔊 SOUND ON":"🔇 SOUND OFF"};
+$("#bq").onclick=()=>{low=!low;$("#bq").textContent="Graphics: "+(low?"Low":"High");rs()};
+$("#bm").onclick=()=>{if(!R)return;setAcc(!accMode)};
+document.addEventListener("click",e=>{if(e.target.closest(".bt")){e.preventDefault();$("#tch").classList.remove("hide")}});$("#tx").onclick=()=>$("#tch").classList.add("hide");
+/* ---- attempt-based grading ---- */
+const LV=[[2,20,"Excellent Mastery"],[5,19,"Very Strong Mastery"],[8,18,"Strong Mastery"],[12,17,"Good Mastery"],[16,16,"Satisfactory Mastery"],[20,15,"Developing Mastery"],[25,14,"Partial Mastery"],[30,13,"Limited Mastery"],[40,12,"Significant Support Needed"]];
+function grade(pq){const actual=pq.reduce((a,q)=>a+q.wrong,0),graded=pq.reduce((a,q)=>a+Math.min(2,q.wrong),0),r=LV.find(t=>graded<=t[0]),first=pq.filter(q=>q.first).length;return{actual,graded,score:r[1],level:r[2],first,acc:Math.round(first/20*100)}}
+function ensurePQ(){if(!S.pq)S.pq=Q.map((_,i)=>{const w=(S.w&&S.w[i])||0;return{n:i+1,first:i<S.qi?!w:null,wrong:w,graded:Math.min(2,w),hint:false,done:i<S.qi}})}
+function fin2(){const g=grade(S.pq);return{missions:"5/5",questionsCompleted:"20/20",firstCorrect:g.first,firstAttemptAccuracy:g.acc,actualIncorrect:g.actual,gradedIncorrect:g.graded,hintsUsed:S.hints,score:g.score,level:g.level,durationMs:S.end-S.start}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt2=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+" minutes "+String(s%60).padStart(2,"0")+" seconds"};
+function showResults(){$("#rsl").innerHTML=[["Student",esc(S.name)],["Missions Completed","5/5"],["Questions Completed","20/20"],["Correct on First Attempt",S.firstCorrect+"/20"],["First-Attempt Accuracy",S.firstAttemptAccuracy+"%"],["Actual Incorrect Attempts",S.actualIncorrect],["Graded Incorrect Attempts",S.gradedIncorrect],["Hints Used",S.hintsUsed],["Final Score","<span style='color:var(--ok);font-size:20px'>"+S.score+"/20</span>"],["Performance Level",S.level],["Completion Time",fmt2(S.end-S.start)]].map(r=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:2px 0"><span class="mu">${r[0]}</span><b>${r[1]}</b></div>`).join("")}
+$("#certw").innerHTML=`<div class="wrap"><div id="cert"><svg viewBox="0 0 340 86" style="height:7vh;align-self:center" aria-hidden="true"><ellipse cx="60" cy="34" rx="52" ry="26" fill="#f7b38a" stroke="#c4622d" stroke-width="3"/><path d="M25 34q8-20 14 0t14 0 14 0 14 0 14 0" fill="none" stroke="#c4622d" stroke-width="3"/><path d="M118 34h104" stroke="#1f6f5c" stroke-width="2" stroke-dasharray="5 4"/><text x="170" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#1f6f5c">ATP</text><ellipse cx="280" cy="34" rx="52" ry="24" fill="#8fd694" stroke="#1f6f5c" stroke-width="3"/><g fill="#2c9a55"><rect x="250" y="25" width="20" height="5" rx="2"/><rect x="250" y="32" width="20" height="5" rx="2"/><rect x="250" y="39" width="20" height="5" rx="2"/><rect x="285" y="29" width="20" height="5" rx="2"/><rect x="285" y="36" width="20" height="5" rx="2"/></g><text x="60" y="80" text-anchor="middle" font-size="10" fill="#555">Cellular respiration</text><text x="280" y="80" text-anchor="middle" font-size="10" fill="#555">Photosynthesis</text></svg><div><h1>CERTIFICATE OF COMPLETION</h1><h2>THE CELLULAR ENERGY CRISIS</h2><div>Cellular Respiration &amp; Photosynthesis 3D Escape Room</div></div><div>This certifies that<br><span id="cn"></span><br>successfully completed all five missions of <b>The Cellular Energy Crisis</b></div><div class="bd"><div class="sm"><b class="sh">PERFORMANCE SUMMARY</b><div>Missions Completed: <b>5/5</b></div><div>Questions Completed: <b>20/20</b></div><div>Correct on First Attempt: <b id="cf"></b></div><div>First-Attempt Accuracy: <b id="ca"></b></div><div>Actual Incorrect Attempts: <b id="cx"></b></div><div>Graded Incorrect Attempts: <b id="cg"></b></div><div>Hints Used: <b id="ch"></b></div></div><div class="sc"><div>FINAL SCORE</div><div id="cs"></div><div id="cl"></div><div class="cnb">Certificate Number<br><b id="cnum"></b></div></div></div><div class="ft"><span>Completion Date: <b id="cd"></b><br>Completion Time: <b id="ct"></b></span><span class="sg"><b>Dr. Ayim</b><br>Honors Biology<br>The Stony Brook School</span></div></div><div class="sub np"><b>FINAL SUBMISSION:</b> Take a screenshot of your entire certificate and submit it to Dr. Ayim. Your screenshot must clearly show <b>Your Name • Final Score • Certificate Number</b>.<br><button class="big" id="pr">PRINT / SAVE CERTIFICATE</button><button id="pr2">SAVE AS PDF</button></div></div>`;
+$("#pr").onclick=$("#pr2").onclick=()=>{try{window.print()}catch(e){}};
+$("#vc").onclick=()=>{if(!S||S.status!=="completed"||S.qi!==20||!S.cert)return;const set=(i,v)=>$("#"+i).textContent=v;set("cn",S.name);set("cf",S.firstCorrect+"/20");set("ca",S.firstAttemptAccuracy+"%");set("cx",S.actualIncorrect);set("cg",S.gradedIncorrect);set("ch",S.hintsUsed);set("cs",S.score+"/20");set("cl",S.level);set("cnum",S.cert);set("ct",fmt2(S.end-S.start));set("cd",new Date(S.end).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"}));$("#fin").classList.add("hide");$("#certw").classList.remove("hide")};
+</script></body></html>
